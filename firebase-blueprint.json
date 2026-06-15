@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App user and authorization profiles",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier matching the user's UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "User's display name"
+        },
+        "email": {
+          "type": "string",
+          "description": "User's unique email address",
+          "format": "email"
+        },
+        "isAdmin": {
+          "type": "boolean",
+          "description": "Flag indicating if the user has supervisor administrative access"
+        },
+        "pass": {
+          "type": "string",
+          "description": "Plaintext hashed password credential for login identification"
+        },
+        "restricted": {
+          "type": "boolean",
+          "description": "Flag indicating if the user is suspended or blocked from operations"
+        }
+      },
+      "required": ["id", "name", "email", "isAdmin", "restricted"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product item offered on the store catalog",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique product identification string"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the product"
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the product in BDT"
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Original standard price before discounts"
+        },
+        "discountText": {
+          "type": "string",
+          "description": "Display badge text such as Save 10%"
+        },
+        "description": {
+          "type": "string",
+          "description": "Product summary and pitch"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to a splash illustration image"
+        }
+      },
+      "required": ["id", "name", "price", "description", "imageUrl"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Academic classes or premium learning program nodes",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique course identification string"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the course"
+        },
+        "price": {
+          "type": "number",
+          "description": "Enrollment cost in BDT"
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Original standard fee before discount adjustments"
+        },
+        "discountText": {
+          "type": "string",
+          "description": "Save % display ribbon details"
+        },
+        "description": {
+          "type": "string",
+          "description": "Course curriculum summary text"
+        },
+        "syllabus": {
+          "type": "string",
+          "description": "Curriculum outline structured by week or chapter"
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "Splash URL address or standard classroom reference coordinate"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average review rating from verified cohorts"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL link to the cover poster image"
+        },
+        "benefits": {
+          "type": "array",
+          "description": "Detailed deliverables and benefits offered with this course"
+        },
+        "videos": {
+          "type": "array",
+          "description": "List of interactive video step modules for active classroom streaming"
+        }
+      },
+      "required": ["id", "title", "price", "description", "syllabus", "rating", "imageUrl", "benefits"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Verified transaction purchases and processing logs",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique alphanumeric checkout ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "User identification ID of the purchaser"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Name specified at purchase form verification"
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "Email address for notifications",
+          "format": "email"
+        },
+        "customerLocation": {
+          "type": "string",
+          "description": "City or physical shipping address coordination"
+        },
+        "customerDetails": {
+          "type": "string",
+          "description": "Custom comments or delivery remarks"
+        },
+        "items": {
+          "type": "array",
+          "description": "Checkout array list containing products and courses bought"
+        },
+        "total": {
+          "type": "number",
+          "description": "Grand total checkout price sum in BDT"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Processing workflow status"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp when the transaction was checked out"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bKash", "Nagad"],
+          "description": "Chosen transactional mobile financial gateway"
+        },
+        "paymentNumber": {
+          "type": "string",
+          "description": "Account number that transferred the amount"
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "Official money gateway TxID string"
+        }
+      },
+      "required": ["id", "userId", "customerName", "customerEmail", "items", "total", "status", "date", "paymentMethod", "paymentNumber", "transactionId"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Inquiry messaging records submitted from the contact hub",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identification ID of the feedback row"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the sender inquirying"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email for return communication",
+          "format": "email"
+        },
+        "message": {
+          "type": "string",
+          "description": "Text body of the inquiry submitted"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp indicating when the form was dispatched"
+        }
+      },
+      "required": ["id", "name", "email", "message", "date"]
+    },
+    "Subscriber": {
+      "title": "Subscriber",
+      "description": "Verified email addresses signed up for newsletter updates",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique subscriber record identifier"
+        },
+        "email": {
+          "type": "string",
+          "description": "Subscribed email address",
+          "format": "email"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of the subscription completion request"
+        }
+      },
+      "required": ["id", "email", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual member and authorization node records"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Unified items listed on the product catalog layout space"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Standard courses or cohort class programs"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Purchased checkout transaction orders"
+    },
+    "/contactMessages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Messages submitted through the contact pages"
+    },
+    "/subscribers/{subscriberId}": {
+      "schema": "Subscriber",
+      "description": "Email marketing directory records"
+    }
+  }
+}

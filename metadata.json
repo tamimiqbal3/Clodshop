@@ -1,0 +1,6 @@
+{
+  "name": "Tamim Portfolio and Store",
+  "description": "Personal portfolio and e-commerce platform for Tamim Iqbal",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
